@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 276" role="img" aria-label="Cyber Drone Ops">
+ <defs>
+  <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#f5fbff"/><stop offset="1" stop-color="#bfddff"/></linearGradient>
+  <linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#8cffff"/><stop offset=".38" stop-color="#25faff"/><stop offset="1" stop-color="#00bcfa"/></linearGradient>
+  <path id="c" d="M18 0H96V25H32L27 30V70L32 75H96V100H0V18Z"/>
+  <path id="y" d="M0 0H31L51 36L73 0H103L64 62V100H37V62Z"/>
+  <path id="b" fill-rule="evenodd" d="M0 0H84L96 12V39L86 48L97 58V85L82 100H0ZM27 22V39H66L70 35V22ZM27 60V78H66L70 74V60Z"/>
+  <path id="e" d="M0 0H95V23H27V39H85L73 60H27V77H95V100H0Z"/>
+  <path id="r" fill-rule="evenodd" d="M0 0H84L96 12V49L81 63H68L99 100H65L35 61H27V100H0ZM27 22V42H65L70 37V22Z"/>
+  <path id="d" fill-rule="evenodd" d="M0 0H79L96 17V82L78 100H0ZM27 24V76H62L69 69V31L62 24Z"/>
+  <path id="o" fill-rule="evenodd" d="M18 0H98V82L80 100H0V18ZM34 24L27 31V76H65L71 69V24Z"/>
+  <path id="n" d="M0 0H27L72 54V0H99V100H72L27 46V100H0Z"/>
+  <path id="p" fill-rule="evenodd" d="M0 0H84L96 12V54L80 70H27V100H0ZM27 23V47H63L69 41V23Z"/>
+  <path id="s" d="M16 0H96V24H31L27 28V39H82L96 53V84L80 100H0V76H65L69 72V61H14L0 47V16Z"/>
+  <g id="top"><use href="#c"/><use href="#y" x="101"/><use href="#b" x="209"/><use href="#e" x="314"/><use href="#r" x="417"/></g>
+  <g id="bottom"><use href="#d"/><use href="#r" x="105"/><use href="#o" x="212"/><use href="#n" x="319"/><use href="#e" x="427"/><use href="#o" x="564"/><use href="#p" x="671"/><use href="#s" x="775"/></g>
+ </defs>
+ <g transform="translate(62 7) skewX(-12)">
+  <g transform="scale(1.418 1.49)"><use href="#top" fill="#c82171" x="-2" y="3"/><use href="#top" fill="#0087db" x="3" y="1.5"/><use href="#top" fill="url(#ice)"/></g>
+  <g transform="translate(0 166) scale(.84 .965)"><use href="#bottom" fill="#0640ae" y="5"/><use href="#bottom" fill="url(#aqua)"/></g>
+  <path fill="#ff2985" d="M-22 114H59V118H-22ZM604 30H758V33H604ZM489 68H551V71H489Z"/>
+  <path fill="#fff" d="M-17 33H28V36H-17ZM606 127H668V130H606Z"/>
+  <path fill="#22ecff" d="M674 225H760V228H674ZM-7 211H38V214H-7Z"/>
+ </g>
+</svg>

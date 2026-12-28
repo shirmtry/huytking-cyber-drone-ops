@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05091e">
+  <title>HUYTKING: Cyber Drone Ops</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l15-9Z" fill="currentColor"/></symbol>
+ <symbol id="pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5-1H7q-5 6-5 1l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6q0 6-6 7-6-1-6-7zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-4 0h8"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M8 4l9 5v4"/></symbol>
+ <symbol id="alien" viewBox="0 0 24 24"><path d="M4 3l4 4h8l4-4M8 7l-5 5v6h18v-6l-5-5M7 18v3m10-3v3M8 12l1 1m7-1-1 1"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M10 1h4m-2 8v5l3 1m4-9 2-2"/></symbol>
+ <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 11-13h-9Z" fill="currentColor"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="double" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v6q0 6-9 11-9-5-9-11ZM8 12l3 3 5-6"/></symbol>
+ <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+</svg>
+<main id="app" data-screen="menu">
+  <section id="home" aria-label="Màn hình chính">
+    <div id="poster" aria-hidden="true"><canvas id="sky"></canvas><canvas id="craft"></canvas><div id="sparks"></div></div>
+    <div class="intro">
+      <h1><img src="assets/title.svg" alt="Cyber Drone Ops"></h1>
+      <div class="tag">Giao hàng <i></i> Phòng thủ <i></i> Diệt virus</div>
+      <div class="actions">
+        <button id="start" class="primary"><svg><use href="#play"/></svg>Bắt đầu<svg class="arrow"><use href="#double"/></svg></button>
+        <button id="guide" class="secondary"><svg><use href="#pad"/></svg>Hướng dẫn</button>
+      </div>
+    </div>
+    <footer id="statistics" aria-label="Thành tích cá nhân"></footer>
+  </section>
+  <header>
+    <div class="brand"><img src="assets/mark.svg" alt="">HUYT<span>KING</span></div>
+    <nav aria-label="Điều khiển">
+      <button class="icon" id="soundButton" aria-label="Tắt âm thanh" title="Tắt âm thanh"><svg><use href="#sound"/></svg></button>
+      <button class="icon" id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình"><svg><use href="#expand"/></svg></button>
+      <button class="icon" id="pauseButton" aria-label="Tạm dừng" title="Tạm dừng (Esc)"><svg><use href="#pause"/></svg></button>
+    </nav>
+  </header>
+  <section id="mission" hidden aria-label="Nhiệm vụ">
+    <div id="hud">
+      <div class="count"><small>Đợt</small><b id="wave"></b></div>
+      <div class="count"><small>Điểm</small><b id="score"></b></div>
+      <div id="gauges"><label>HP <span><i id="health"></i></span><b id="hp"></b></label><label>Nitro <span><i id="energy"></i></span><b id="fuel"></b></label></div>
+      <div class="count credit"><small>Tín dụng</small><b id="coins"></b></div>
+      <div class="count elapsed"><small>Thời gian</small><b id="time"></b></div>
+    </div>
+    <div id="arena">
+      <canvas id="field" aria-label="Bản đồ bay HUYTKING"></canvas>
+      <div id="toast" role="status"></div>
+      <div id="bossPanel" hidden>
+        <div><strong>VIRUS <span id="bossId"></span></strong><b id="bossShield"></b></div>
+        <div class="bar"><i id="bossLife"></i></div>
+      </div>
+    </div>
+    <div id="foot">
+      <div id="objective"></div>
+      <div id="towerBar" hidden></div>
+      <div id="bossDock" hidden>
+        <label for="typing" id="wordLabel">Gõ để phá khiên</label>
+        <div id="entry"><span id="typed"></span><span id="word"></span><input id="typing" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Nhập từ khóa diệt virus"></div>
+        <span id="response" aria-live="polite"></span>
+      </div>
+      <div id="touchBar">
+        <div id="stick" role="group" aria-label="Cần điều khiển"><i></i></div>
+        <button id="nitro" aria-label="Nitro"><svg><use href="#bolt"/></svg>Nitro</button>
+      </div>
+    </div>
+  </section>
+  <section id="overlay" hidden>
+    <article id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
+      <button class="icon" id="close" aria-label="Đóng"><svg><use href="#cross"/></svg></button>
+      <div class="eyebrow" id="eyebrow"></div><h2 id="title"></h2>
+      <div id="content"></div>
+      <div id="options"></div>
+    </article>
+  </section>
+  <noscript>Vui lòng bật JavaScript để chơi.</noscript>
+</main>
+<script src="game.js"></script><script src="art.js"></script><script src="audio.js"></script>
+<script src="render.js"></script><script src="ui.js"></script>
+</body>
+</html>
